@@ -14,8 +14,8 @@
   --hue: 340;
   position: relative;
   display: inline-block;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -43,10 +43,12 @@
 /* Stato NON premuto: luci e ombre dinamiche basate su --hue */
 .bolla {
   display: block;
+  color: white;
+  font-size:24px;
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  padding-top:6px;
+  padding-top:3px;
   background: radial-gradient(
     circle at 30% 30%, 
     hsl(var(--hue), 90%, 72%), 
@@ -90,7 +92,7 @@
     grid-template-areas:
       "sinistra"
       "destra";
-    gap: 10px;
+    gap: 0px;
     /* font-size: 50%; /* Dimezza tutto il testo dentro la griglia */
   }
 
@@ -99,16 +101,17 @@
   }
 
   .popit-table td {
-    padding: 2px 5px;
+    padding: 6px 5px;
   }
 
   .popit {
-    width: 19px;
-    height: 19px;
+    width: 22px;
+    height: 22px;
   }
 
   .bolla {
-    padding-top: 5px;
+    padding-top: 0px;
+    font-size: 18px;
     box-shadow: 
       1.5px 1.5px 3px hsla(var(--hue), 80%, 28%, 0.45),
       -1.5px -1.5px 3px hsla(var(--hue), 95%, 82%, 0.7),

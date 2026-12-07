@@ -73,14 +73,14 @@ body {
     display: flex;
     justify-content: center;
     align-items: flex-start;
-    gap: 20px;
+    gap: 10px;
     width: 100%;
     max-width: 1100px;
 }
 
 .box-sinistra {
     background-color: #ffffff;
-    padding: 15px;
+    padding: 5px;
     border-radius: 16px;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 }
