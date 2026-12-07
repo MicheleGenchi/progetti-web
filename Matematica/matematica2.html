@@ -1,457 +1,440 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Matematica2</title>
-<link rel="icon" type="image/x-icon" href="images/matematica.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematica2</title>
+    <link rel="icon" type="image/x-icon" href="images/matematica.ico">
+    <link rel="stylesheet" type="text/css" href="css/matematica.css">
+    <link rel="stylesheet" type="text/css" href="css/bolla.css">
+    <link rel="stylesheet" type="text/css" href="css/note.css">
 </head>
 
-<style>
-	* {
-    	font-size:24px;
-        box-sizing: border-box;
-    }
-
-    img {
-        width:110px;
-        height:100px;
-    }
-
-    input[type="checkbox"] {
-  		transform:scale(2, 2);
-	}
-
-	body {
-        padding:auto;
-	}
-
-    .grid-container {
-        display: grid;
-        width:90%;
-        margin:auto;
-        grid-template-columns: auto auto;
-        background-color: white;
-        gap: 5%;
-    }
-
-    #note .grid-container {
-        display: grid;
-        grid-template-columns: 15% auto;
-        background-color: white;
-        margin-top:10%;
-        height: 50%;
-        gap: 5%;
-    }
-
-    #head {
-        display:flex;
-        flex-direction:row;
-    }
-    
-    .content {
-        width:90%;
-        margin:auto;
-    }
-
-    #numeri {
-        margin-top:10px;
-        border:2px solid;
-        padding:10px 40px;
-        width:100%;
-        resize: both;
-        overflow: auto;
-    }
-
-
-    table,th,td {
-    	border:1px solid grey;
-        padding:7px 10px;
-        text-align: center;
-    }
-
-    table#spunte {
-        width:100%;
-        border:none;
-    }
-
-    table#spunte th, table#spunte td {
-        margin:auto;
-        padding:auto;
-        border-style:none;
-        /*text-align:center;*/
-        color:red;
-        font-size:28px;
-    }
-
-    table#spunte td {
-        color:black;
-        font-weight:bolder;
-    }
-
-    h1 {
-        font-size:28px;
-        text-transform: uppercase;
-        width:90%;
-        margin:auto;
-    }
-    h1#title {
-        font-size:48px;
-        text-transform: uppercase;
-        margin-top:20px;
-    }
-    .red {
-    	background-color:red;
-    }
-    .orange {
-    	background-color:orange;
-    }
-    .yellow {
-    	background-color:yellow;
-    }
-    .green {
-    	background-color:lightgreen;
-    }
-    .cyan {
-    	background-color:cyan;
-    }
-    .violet {
-    	background-color:violet;
-    }
-    .purple {
-    	background-color:purple;
-    }
-    .fuchsia {
-    	background-color:fuchsia;
-    }
-    .palevioletred {
-    	background-color:palevioletred;
-    }
-    .thistle {
-       background-color:thistle;
-    }
-    .hotpink {
-    	background-color:hotpink;
-    }
-    .uncheckable {
-        pointer-events: none;
-        opacity: 0.6; /* Opzionale: per dare un effetto visivo di disabilitato */
-    }
-
-    hr {
-        border: 0;
-        clear:both;
-        display:block;
-        width: 96%;
-        background-color:grey;
-        height: 1px;
-    }
-
-    button {
-        margin-left: 25px;
-    }
-
-    @media only screen and (max-width: 700px) {
-        .header {grid-area: 6 / span 6;}
-        .menu {grid-area: 2 / span 1;}
-        .content {grid-area: 2 / span 4;}
-        .facts {grid-area: 2 / span 1;}
-        .footer {grid-area: 3 / span 6;}
-        #note {margin:auto;padding:auto;}
-        #note .grid-container {grid-template-columns: auto;}
-    }
-
-</style>
-
 <body>
-<div id="head" >
-<img src="images/logo.jpg" alt="logo"/>
-<h1 id="title">MATEMATICA</h1>
-</div>
-<div class="content">
-<table>
-    <tr>
-    <th>primo numero</th><td id="primo"></td><th>operazione</th><td id="operazione"></td> 
-    <th>secondo numero</th><td id="secondo"></td><th> = </th><th id="vrisultato">risultato</th></tr>
-    </tr>
-</table>
-</div>
-<div id="main" class="grid-container">
-<table id="numeri">
-<tr>
-    <th>
-        <table style="padding:0;margin:0;border:none;">
-            <tr>
-                <th style="width:40px;" id="addizione">+</th>
-                <th style="width:40px;" id="sottrazione">-</th>
-                <th style="width:40px;" id="risultato">=</th>
-            </tr>
-            <tr>
-                <th style="width:40px;" id="moltiplicazione">x</th>
-                <th style="width:40px;" id="divisione">÷</th>
-                <th style="width:40px;" id="cancella">C</th>
-            </tr>
-        </table>
-    </th>
-   
-    <td>1</td>
-    <td>2</td>
-    <td>3</td>
-    <td>4</td>
-    <td>5</td>
-    <td>6</td>
-    <td>7</td>
-    <td>8</td>
-    <td>9</td>
-    <td>10</td>
-</tr>
-<tr class="red">
-    <th>0</th>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-</tr>
-<tr class="red">
-	<th>10</th>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-	<td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-</tr>
-<tr class="orange">
-	<th>20</th>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-	<td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-</tr>
-<tr class="yellow">
-	<th>30</th>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-	<td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-</tr>
-<tr class="green">
-	<th>40</th>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-	<td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-</tr>
-<tr class="cyan">
-	<th>50</th>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-	<td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-</tr>
-<tr class="violet">
-	<th>60</th>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-	<td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-</tr>
-<tr class="purple">
-	<th>70</th>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-	<td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-</tr>
-<tr class="palevioletred">
-	<th>80</th>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-	<td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-</tr>
-<tr class="thistle">
-	<th>90</th>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-	<td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-</tr>
-<tr class="hotpink">
-	<th>100</th>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-	<td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-    <td><input type="checkbox" onclick="contaSpunte()" /></td>
-</tr>
-</table>
-
-<div id="note" class="facts">
-    <h1>
-        Le operazioni con 0
-    </h1>
-    <hr/>
-    <div class="grid-container">
-        <div><b>Addizione</b></div><div>=> qualsiasi numero + 0 = il numero stesso</div>
-        <div><b>Sottrazione</b></div><div>=> qualsiasi numero - 0 = il numero stesso</div>
-        <div><b>Moltiplicazione</b></div><div>=> A qualsiasi numero * 0 = 0</div>
-        <div><b>Divisione</b></div><div>=> impossibile</div>
+    <div id="head">
+        <img src="images/logo.jpg" alt="logo" />
+        <h1 id="title">MATEMATICA</h1>
     </div>
-</div>
-</div>
-<script>
-// 1. Funzione per deselezionare tutte le caselle
-function resetCaselle() {
-    const checkboxes = document.querySelectorAll('#numeri input[type="checkbox"]');
-    checkboxes.forEach(cb => cb.checked = false);
-}
+    <table id="spunte" class="content">
+        <tbody>
+            <tr>
+                <th class="operazione">primo numero</th>
+                <td id="primo"></td>
+                <th class="operazione">operazione</th>
+                <td id="operazione"></td>
+                <th class="operazione">secondo numero</th>
+                <td id="secondo"></td>
+                <th> = </th>
+                <td id="vrisultato"></td>
+            </tr>
+        </tbody>
+    </table>
+    <div id="main" class="grid-container">
+        <div class="box-sinistra">
+            <table class="popit-table">
+                <tbody>
+                    <tr>
+                        <th style="width:40px;" id="addizione"><label class="popit"><span class="bolla">+</span></label>
+                        </th>
+                        <th style="width:40px;" id="sottrazione"><label class="popit"><span
+                                    class="bolla">-</span></label>
+                        </th>
+                        <th style="width:40px;" id="moltiplicazione"><label class="popit"><span
+                                    class="bolla">x</span></label></th>
+                        <th style="width:40px;" id="divisione"><label class="popit"><span class="bolla">÷</span></label>
+                        </th>
+                        <th style="width:40px;" id="risultato"><label class="popit"><span class="bolla">=</span></label>
+                        </th>
+                        <th style="width:40px;" id="cancella"><label class="popit"><span class="bolla">C</span></label>
+                        </th>
+                    </tr>
+                </tbody>
+            </table>
+            <br>
+            <table id="check" class="popit-table">
+                <tr>
+                    <th></th>
+                    <th>1</th>
+                    <th>2</th>
+                    <th>3</th>
+                    <th>4</th>
+                    <th>5</th>
+                    <th>6</th>
+                    <th>7</th>
+                    <th>8</th>
+                    <th>9</th>
+                    <th>10</th>
+                </tr>
+                <tr>
+                    <th>0</th>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                </tr>
+                <tr>
+                    <th>10</th>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                </tr>
+                <tr>
+                    <th>20</th>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
 
-// 2. La tua funzione contaSpunte corretta
-function contaSpunte() {
-    // Conta solo le checkbox dentro la tabella .numeri
-    var selezionati = document.querySelectorAll('#numeri input[type="checkbox"]:checked').length;
+                </tr>
+                <tr>
+                    <th>30</th>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                </tr>
+                <tr>
+                    <th>40</th>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                </tr>
+                <tr>
+                    <th>50</th>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                </tr>
+                <tr>
+                    <th>60</th>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                </tr>
+                <tr>
+                    <th>70</th>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                </tr>
+                <tr>
+                    <th>80</th>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                </tr>
+                <tr>
+                    <th>90</th>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                </tr>
+                <tr>
+                    <th>100</th>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                    <td><label class="popit"><input type="checkbox" onclick="contaSpunte()" /><span
+                                class="bolla"></span></label></td>
+                </tr>
+            </table>
+        </div>
+        <div id="note" class="box-destra">
+            <h1>
+                Le operazioni con 0
+            </h1>
+            <hr />
+            <div class="grid-container">
+                <div class="box-sinistra"><b>Addizione</b></div>
+                <div class="box-destra">=> qualsiasi numero + 0 = il numero stesso</div>
+            </div>
+            <div class="grid-container">
+                <div class="box-sinistra"><b>Sottrazione</b></div>
+                <div class="box-destra">=> qualsiasi numero - 0 = il numero stesso</div>
+            </div>
+            <div class="grid-container">
+                <div class="box-sinistra"><b>Moltiplicazione</b></div>
+                <div class="box-destra">=> A qualsiasi numero * 0 = 0</div>
+            </div>
+            <div class="grid-container">
+                <div class="box-sinistra"><b>Divisione</b></div>
+                <div class="box-destra">=> impossibile</div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // 1. Funzione per deselezionare tutte le caselle
+        function resetCaselle() {
+            const checkboxes = document.querySelectorAll('#check input[type="checkbox"]');
+            checkboxes.forEach(cb => cb.checked = false);
+        }
 
-    var operazione = document.getElementById('operazione');
-    var primo = document.getElementById('primo');
-    var secondo = document.getElementById('secondo');
-    
-    // Controlla il testo dentro l'elemento operazione (non l'elemento stesso)
-    if (operazione.innerText.trim() === "") {
-        primo.innerText = selezionati;
-    } else {
-        secondo.innerText = selezionati;
-    }
-}
+        // 2. La tua funzione contaSpunte corretta
+        function contaSpunte() {
+            // Conta solo le checkbox dentro la tabella .numeri
+            var selezionati = document.querySelectorAll('#check input[type="checkbox"]:checked').length;
 
-// 3. Gestione del clic sui 4 simboli (+, -, X, ÷)
-function impostaOperazione(simbolo) {
-    // Inserisce il simbolo scelto
-    document.getElementById('operazione').innerText = simbolo;
-    
-    // Azzera le spunte così l'utente può contare da capo il secondo numero
-    resetCaselle();
-    document.getElementById('secondo').innerText = "0";
-}
+            var operazione = document.getElementById('operazione');
+            var primo = document.getElementById('primo');
+            var secondo = document.getElementById('secondo');
 
-// 4. Calcola il risultato quando si preme =
-function calcolaRisultato() {
-    var num1 = parseInt(document.getElementById('primo').innerText) || 0;
-    var num2 = parseInt(document.getElementById('secondo').innerText) || 0;
-    var op = document.getElementById('operazione').innerText.trim();
-    var elementoRisultato = document.getElementById('vrisultato');
-    var totale = 0;
+            // Controlla il testo dentro l'elemento operazione (non l'elemento stesso)
+            if (operazione.innerText.trim() === "") {
+                primo.innerText = selezionati;
+            } else {
+                secondo.innerText = selezionati;
+            }
+        }
 
-    if (op === "") {
-        elementoRisultato.innerText = num1;
-        return;
-    }
+        // 3. Gestione del clic sui 4 simboli (+, -, X, ÷)
+        function impostaOperazione(simbolo) {
+            // Inserisce il simbolo scelto
+            document.getElementById('operazione').innerText = simbolo;
 
-    switch (op) {
-        case '+':
-            totale = num1 + num2;
-            break;
-        case '-':
-            totale = num1 - num2;
-            break;
-        case 'x':
-            totale = num1 * num2;
-            break;
-        case '÷':
-            if (num2 === 0) {
-                elementoRisultato.innerText = "Impossibile dividere per 0";
+            // Azzera le spunte così l'utente può contare da capo il secondo numero
+            resetCaselle();
+            document.getElementById('secondo').innerText = "0";
+        }
+
+        // 4. Calcola il risultato quando si preme =
+        function calcolaRisultato() {
+            var num1 = parseInt(document.getElementById('primo').innerText) || 0;
+            var num2 = parseInt(document.getElementById('secondo').innerText) || 0;
+            var op = document.getElementById('operazione').innerText.trim();
+            var elementoRisultato = document.getElementById('vrisultato');
+            var totale = 0;
+
+            if (op === "") {
+                elementoRisultato.innerText = num1;
                 return;
             }
-            // Arrotonda a massimo 2 decimali se il numero non è intero
-            totale = Number((num1 / num2).toFixed(2));
-            break;
-    }
 
-    elementoRisultato.innerText = totale;
-}
+            switch (op) {
+                case '+':
+                    totale = num1 + num2;
+                    break;
+                case '-':
+                    totale = num1 - num2;
+                    break;
+                case 'x':
+                    totale = num1 * num2;
+                    break;
+                case '÷':
+                    if (num2 === 0) {
+                        elementoRisultato.innerText = "Impossibile dividere per 0";
+                        return;
+                    }
+                    // Arrotonda a massimo 2 decimali se il numero non è intero
+                    totale = Number((num1 / num2).toFixed(2));
+                    break;
+            }
+
+            elementoRisultato.innerText = totale;
+        }
 
 
-// 4. Al caricamento della pagina, pulisci tutto
-window.addEventListener('DOMContentLoaded', function() {
-    resetCaselle();
-    
-    // Collega il clic alle 4 celle della tabella
-    document.getElementById('addizione').onclick = () => impostaOperazione('+');
-    document.getElementById('sottrazione').onclick = () => impostaOperazione('-');
-    document.getElementById('moltiplicazione').onclick = () => impostaOperazione('x');
-    document.getElementById('divisione').onclick = () => impostaOperazione('÷');
-    document.getElementById('risultato').onclick = () => calcolaRisultato();
-    document.getElementById('cancella').onclick = () => {
-        resetCaselle();
-        document.getElementById('primo').innerText="";
-        document.getElementById('secondo').innerText="";
-        document.getElementById('operazione').innerText="";
-        document.getElementById('vrisultato').innerText="";
-    }
-});
-</script>
+        // 4. Al caricamento della pagina, pulisci tutto
+        window.addEventListener('DOMContentLoaded', function () {
+            resetCaselle();
+
+            // Collega il clic alle 4 celle della tabella
+            document.getElementById('addizione').onclick = () => impostaOperazione('+');
+            document.getElementById('sottrazione').onclick = () => impostaOperazione('-');
+            document.getElementById('moltiplicazione').onclick = () => impostaOperazione('x');
+            document.getElementById('divisione').onclick = () => impostaOperazione('÷');
+            document.getElementById('risultato').onclick = () => calcolaRisultato();
+            document.getElementById('cancella').onclick = () => {
+                resetCaselle();
+                document.getElementById('primo').innerText = "";
+                document.getElementById('secondo').innerText = "";
+                document.getElementById('operazione').innerText = "";
+                document.getElementById('vrisultato').innerText = "";
+            }
+        });
+    </script>
 </body>
+
 </html>

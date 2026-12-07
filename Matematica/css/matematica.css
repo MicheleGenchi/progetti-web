@@ -1,0 +1,151 @@
+/* Impostazioni generali della pagina */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f4f8;
+    color: #2d3748;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Intestazione con logo e titolo */
+#head {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#head img {
+    height: 60px;
+    width: auto;
+    border-radius: 8px;
+}
+
+#title {
+    font-size: 2.2rem;
+    color: #2b6cb0;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Tabella contatore (Spuntati / Non Spuntati) */
+#spunte.content {
+    border-collapse: collapse;
+    margin-bottom: 25px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#spunte th,
+#spunte td {
+    padding: 12px 20px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+
+#spunte th {
+    background-color: #3182ce;
+    color: #ffffff;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+}
+
+#spunte td {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #2d3748;
+    min-width: 70px;
+}
+
+/* Contenitore principale */
+#main.grid-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    width: 100%;
+    max-width: 1100px;
+}
+
+.box-sinistra {
+    background-color: #ffffff;
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Struttura della tabella Pop-it */
+#check.popit-table {
+    border-collapse: separate;
+    border-spacing: 3px;
+}
+
+#check th {
+    background-color: #edf2f7;
+    color: #4a5568;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 1rem;
+    text-align: center;
+}
+
+#check td {
+    width: 48px;
+    height: 48px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Adattamento per schermi piccoli (tablet e smartphone) */
+@media (max-width: 768px) {
+    * {
+        margin: auto;
+    }
+
+    #main.grid-container {
+        flex-direction: column;
+        align-items: justify-content;
+    }
+
+    #check td {
+        width: 28px;
+        height: 28px;
+    }
+
+    #check th {
+        padding: 4px 6px;
+        font-size: 0.95rem;
+    }
+
+    table#spunte,
+    table#spunte tbody,
+    table#spunte tr,
+    table#spunte th,
+    table#spunte td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    table#spunte th {
+        border-bottom: none;
+    }
+
+    table#spunte td {
+        margin-bottom: 10px;
+        min-height: 36px;
+        /* Mantiene visibile la cella anche se vuota */
+    }
+}
