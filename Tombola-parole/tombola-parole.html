@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tombola delle Parole</title>
+  <link rel="icon" type="image/png" href="images/tombola-parole.jpg" />
+  <link rel="apple-touch-icon" href="images/tombola-parole.jpg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <span class="logo-badge">ABC</span>
+      <h1>Tombola delle Parole</h1>
+    </div>
+    <button id="btn-help" class="icon-btn" aria-label="Istruzioni">? Guida</button>
+  </header>
+
+  <main class="container">
+    <section class="age-selector" aria-label="Seleziona fascia d'età">
+      <button class="age-btn" data-age="3-4">3-4 anni</button>
+      <button class="age-btn active" data-age="5-6">5-6 anni</button>
+      <button class="age-btn" data-age="7+">7+ anni</button>
+    </section>
+
+    <section class="status-bar">
+      <div class="stat-pill">Parole: <strong id="words-count">0/5</strong></div>
+      <div class="stat-pill">Errori: <strong id="error-count">0</strong></div>
+      <div id="milestone-badge" class="milestone-pill">Pronti!</div>
+    </section>
+
+    <section class="draw-panel">
+      <div class="current-letter-box">
+        <span class="label">Lettera estratta</span>
+        <div id="current-letter" class="letter-display">-</div>
+      </div>
+      <div class="draw-actions">
+        <button id="btn-draw" class="primary-btn">Pesca Lettera</button>
+        <button id="btn-repeat" class="secondary-btn" disabled>Ascolta</button>
+      </div>
+    </section>
+
+    <section class="drawn-history">
+      <span class="history-label">Lettere uscite:</span>
+      <div id="drawn-list" class="drawn-list"></div>
+    </section>
+
+    <section id="bingo-card" class="bingo-card" aria-label="Cartella da 5 parole"></section>
+
+    <div class="footer-actions">
+      <button id="btn-new-card" class="outline-btn">Nuova Cartella</button>
+    </div>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Modale Guida -->
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h2>Come si gioca</h2>
+      <ul class="rules-list">
+        <li><strong>1. Scegli l'età:</strong> Ogni cartella contiene <strong>5 parole</strong> adatte alla fascia selezionata.</li>
+        <li><strong>2. Pesca una lettera:</strong> Premi <em>Pesca Lettera</em> per estrarre dal sacchetto e ascoltare il suono.</li>
+        <li><strong>3. Completa le parole:</strong> Tocca l'immagine per ascoltare la parola e premi la lettera corrispondente.</li>
+        <li><strong>4. Modalità 7+ anni:</strong> Le lettere sono nascoste dietro un <strong>?</strong> per allenare l'ortografia!</li>
+        <li><strong>5. Premi:</strong> Festeggia <strong>Ambo</strong> (2), <strong>Terno</strong> (3), <strong>Quaterna</strong> (4) e <strong>Cinquina / Tombola</strong> (5)!</li>
+      </ul>
+      <button id="btn-close-help" class="primary-btn full-width">Ho capito!</button>
+    </div>
+  </div>
+
+  <!-- Modale Vittoria -->
+  <div id="win-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card win-card">
+      <div class="trophy">TOMBOLA!</div>
+      <h2>Cinquina Completata!</h2>
+      <div id="stars-display" class="stars-display">★★★</div>
+      <p id="win-summary">Hai completato tutte e 5 le parole con 0 errori!</p>
+      <button id="btn-play-again" class="primary-btn full-width">Gioca Ancora</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

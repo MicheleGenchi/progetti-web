@@ -1,0 +1,10 @@
+[
+  { "word": "FIORE", "image": "images/words/fiore.svg" },
+  { "word": "PESCE", "image": "images/words/pesce.svg" },
+  { "word": "LIBRO", "image": "images/words/libro.svg" },
+  { "word": "TORTA", "image": "images/words/torta.svg" },
+  { "word": "AUTO", "image": "images/words/auto.svg" },
+  { "word": "MARE", "image": "images/words/mare.svg" },
+  { "word": "GATTO", "image": "images/words/gatto.svg" },
+  { "word": "TRENO", "image": "images/words/treno.svg" }
+]

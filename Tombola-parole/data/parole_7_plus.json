@@ -1,0 +1,10 @@
+[
+  { "word": "STELLA", "image": "images/words/stella.svg" },
+  { "word": "BALENA", "image": "images/words/balena.svg" },
+  { "word": "RAZZO", "image": "images/words/razzo.svg" },
+  { "word": "CASTELLO", "image": "images/words/castello.svg" },
+  { "word": "NUVOLA", "image": "images/words/nuvola.svg" },
+  { "word": "PIANETA", "image": "images/words/pianeta.svg" },
+  { "word": "FARFALLA", "image": "images/words/farfalla.svg" },
+  { "word": "DELFINO", "image": "images/words/delfino.svg" }
+]
