@@ -37,7 +37,18 @@
       </div>
       <div class="draw-actions">
         <button id="btn-draw" class="primary-btn">Pesca Lettera</button>
-        <button id="btn-repeat" class="secondary-btn" disabled>Ascolta</button>
+        <div class="sub-actions">
+          <button id="btn-repeat" class="secondary-btn" disabled>Ascolta</button>
+          <select id="timer-select" class="timer-select" aria-label="Timer estrazione">
+            <option value="0" selected>Timer: Off</option>
+            <option value="10">Timer: 10s</option>
+            <option value="15">Timer: 15s</option>
+            <option value="20">Timer: 20s</option>
+          </select>
+        </div>
+        <div id="timer-bar-wrap" class="timer-bar-wrap hidden">
+          <div id="timer-bar-fill" class="timer-bar-fill"></div>
+        </div>
       </div>
     </section>
 

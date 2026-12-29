@@ -12,6 +12,11 @@ let currentLetter = null;
 let errors = 0;
 let completedWordsCount = 0;
 
+// Variabili per il timer opzionale
+let timerSeconds = 0;
+let timerInterval = null;
+let timerRemainingMs = 0;
+
 const cardEl = document.getElementById("bingo-card");
 const currentLetterEl = document.getElementById("current-letter");
 const drawnListEl = document.getElementById("drawn-list");
@@ -20,6 +25,9 @@ const errorCountEl = document.getElementById("error-count");
 const milestoneBadgeEl = document.getElementById("milestone-badge");
 const btnDraw = document.getElementById("btn-draw");
 const btnRepeat = document.getElementById("btn-repeat");
+const timerSelectEl = document.getElementById("timer-select");
+const timerBarWrapEl = document.getElementById("timer-bar-wrap");
+const timerBarFillEl = document.getElementById("timer-bar-fill");
 const toastEl = document.getElementById("toast");
 
 function speak(text) {
@@ -38,9 +46,39 @@ function showToast(msg) {
   showToast.timer = setTimeout(() => toastEl.classList.add("hidden"), 2200);
 }
 
+function stopDrawTimer() {
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+  timerBarWrapEl.classList.add("hidden");
+  timerBarFillEl.style.width = "100%";
+}
+
+function startDrawTimer() {
+  stopDrawTimer();
+  if (timerSeconds <= 0 || !letterBag.length || completedWordsCount === 5) return;
+
+  const totalMs = timerSeconds * 1000;
+  timerRemainingMs = totalMs;
+  timerBarWrapEl.classList.remove("hidden");
+  timerBarFillEl.style.width = "100%";
+
+  timerInterval = setInterval(() => {
+    timerRemainingMs -= 100;
+    const pct = Math.max(0, (timerRemainingMs / totalMs) * 100);
+    timerBarFillEl.style.width = pct + "%";
+
+    if (timerRemainingMs <= 0) {
+      stopDrawTimer();
+      drawNextLetter();
+    }
+  }, 100);
+}
+
 async function loadWordsForAge(age) {
   if (wordCache[age]) return wordCache[age];
-  const res = await fetch(AGE_FILES[age]);
+  const res = await fetch(AGE_FILES[age], { cache: "no-store" });
   if (!res.ok) throw new Error(`Impossibile caricare ${AGE_FILES[age]}`);
   const data = await res.json();
   wordCache[age] = data;
@@ -57,6 +95,7 @@ function shuffle(arr) {
 }
 
 async function startNewGame() {
+  stopDrawTimer();
   try {
     const pool = await loadWordsForAge(currentAge);
     const selected = shuffle(pool).slice(0, 5);
@@ -92,7 +131,7 @@ async function startNewGame() {
 
     renderCard();
   } catch (err) {
-    showToast("Avvia tramite un server web locale per leggere i JSON.");
+    showToast("Errore nel caricamento delle parole.");
     console.error(err);
   }
 }
@@ -111,7 +150,10 @@ function renderCard() {
     const img = document.createElement("img");
     img.src = wordObj.image;
     img.alt = wordObj.word;
-    img.onerror = () => { img.src = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect x='10' y='10' width='80' height='80' rx='16' fill='%23e0e7ff'/><text x='50' y='62' font-size='32' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%234f46e5'>ABC</text></svg>"; };
+    img.onerror = () => {
+      img.onerror = null;
+      img.src = "images/default.svg";
+    };
     imgBtn.appendChild(img);
     imgBtn.addEventListener("click", () => speak(wordObj.word.toLowerCase()));
 
@@ -142,6 +184,7 @@ function renderCard() {
 }
 
 function drawNextLetter() {
+  stopDrawTimer();
   if (!letterBag.length) {
     showToast("Tutte le lettere del sacchetto sono uscite!");
     return;
@@ -156,6 +199,7 @@ function drawNextLetter() {
   drawnListEl.appendChild(chip);
 
   speak(currentLetter);
+  startDrawTimer();
 }
 
 function handleTileClick(wordObj, letterObj, tileEl) {
@@ -202,6 +246,7 @@ function checkWordCompletion(wordObj) {
     }
 
     if (completedWordsCount === 5) {
+      stopDrawTimer();
       setTimeout(showWinModal, 900);
     }
   }
@@ -227,6 +272,15 @@ document.querySelectorAll(".age-btn").forEach(btn => {
   });
 });
 
+timerSelectEl.addEventListener("change", () => {
+  timerSeconds = parseInt(timerSelectEl.value, 10) || 0;
+  if (timerSeconds > 0 && currentLetter) {
+    startDrawTimer();
+  } else {
+    stopDrawTimer();
+  }
+});
+
 btnDraw.addEventListener("click", drawNextLetter);
 btnRepeat.addEventListener("click", () => {
   if (currentLetter) speak(currentLetter);
@@ -238,10 +292,12 @@ document.getElementById("btn-play-again").addEventListener("click", () => {
 });
 
 document.getElementById("btn-help").addEventListener("click", () => {
+  stopDrawTimer();
   document.getElementById("help-modal").classList.remove("hidden");
 });
 document.getElementById("btn-close-help").addEventListener("click", () => {
   document.getElementById("help-modal").classList.add("hidden");
+  if (timerSeconds > 0 && currentLetter) startDrawTimer();
 });
 
 startNewGame();
